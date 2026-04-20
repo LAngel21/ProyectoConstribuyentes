@@ -1,0 +1,79 @@
+CREATE TABLE Contribuyente (
+    id               INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    tipo             TEXT NOT NULL,
+    curp             TEXT,
+
+    nombreCompleto   TEXT,
+    fechaNacimiento  TEXT,
+    correo           TEXT,
+    telefono         TEXT,
+
+    razonSocial      TEXT,
+    fechaConstitucion TEXT,
+    rfcRepresentante TEXT,
+    rfcSocios        TEXT,
+    numEscritura     TEXT,
+    regimenCapital   TEXT,
+
+    rfc              TEXT,
+    actividad        TEXT,
+    regimenFiscal    TEXT,
+
+    cp               TEXT,
+    estadoId         INTEGER,
+    municipioId      INTEGER,
+    localidad        TEXT,
+    colonia          TEXT,
+    tipoVialidad     TEXT,
+    vialidad         TEXT,
+    numExt           TEXT,
+    numInt           TEXT,
+    calle1           TEXT,
+    calle2           TEXT,
+    referencia       TEXT,
+    caracteristicas  TEXT,
+    FOREIGN KEY (estadoId)    REFERENCES Estado(id),
+    FOREIGN KEY (municipioId) REFERENCES Municipio(id)
+);
+
+getAll:
+SELECT * FROM Contribuyente ORDER BY id DESC;
+
+getById:
+SELECT * FROM Contribuyente WHERE id = :id;
+
+buscar:
+SELECT * FROM Contribuyente
+WHERE nombreCompleto LIKE '%' || :q || '%'
+   OR razonSocial    LIKE '%' || :q || '%'
+   OR rfc            LIKE '%' || :q || '%'
+ORDER BY id DESC;
+
+add:
+INSERT INTO Contribuyente (
+    tipo, curp, nombreCompleto, fechaNacimiento, correo, telefono,
+    razonSocial, fechaConstitucion, rfcRepresentante, rfcSocios, numEscritura, regimenCapital,
+    rfc, actividad, regimenFiscal,
+    cp, estadoId, municipioId, localidad, colonia, tipoVialidad,
+    vialidad, numExt, numInt, calle1, calle2, referencia, caracteristicas
+) VALUES (
+    :tipo, :curp, :nombreCompleto, :fechaNacimiento, :correo, :telefono,
+    :razonSocial, :fechaConstitucion, :rfcRepresentante, :rfcSocios, :numEscritura, :regimenCapital,
+    :rfc, :actividad, :regimenFiscal,
+    :cp, :estadoId, :municipioId, :localidad, :colonia, :tipoVialidad,
+    :vialidad, :numExt, :numInt, :calle1, :calle2, :referencia, :caracteristicas
+);
+
+edit:
+UPDATE Contribuyente SET
+    tipo=:tipo, curp=:curp, nombreCompleto=:nombreCompleto, fechaNacimiento=:fechaNacimiento,
+    correo=:correo, telefono=:telefono, razonSocial=:razonSocial, fechaConstitucion=:fechaConstitucion,
+    rfcRepresentante=:rfcRepresentante, rfcSocios=:rfcSocios, numEscritura=:numEscritura,
+    regimenCapital=:regimenCapital, rfc=:rfc, actividad=:actividad, regimenFiscal=:regimenFiscal,
+    cp=:cp, estadoId=:estadoId, municipioId=:municipioId, localidad=:localidad, colonia=:colonia,
+    tipoVialidad=:tipoVialidad, vialidad=:vialidad, numExt=:numExt, numInt=:numInt,
+    calle1=:calle1, calle2=:calle2, referencia=:referencia, caracteristicas=:caracteristicas
+WHERE id=:id;
+
+remove:
+DELETE FROM Contribuyente WHERE id = :id;

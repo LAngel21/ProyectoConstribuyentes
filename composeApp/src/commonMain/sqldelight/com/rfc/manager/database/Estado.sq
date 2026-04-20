@@ -1,0 +1,17 @@
+CREATE TABLE Estado (
+    id   INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    clave  TEXT NOT NULL
+);
+
+getAll:
+SELECT * FROM Estado ORDER BY nombre ASC;
+
+getById:
+SELECT * FROM Estado WHERE id = :id;
+
+add:
+INSERT INTO Estado (nombre, clave) VALUES (:nombre, :clave);
+
+clear:
+DELETE FROM Estado;

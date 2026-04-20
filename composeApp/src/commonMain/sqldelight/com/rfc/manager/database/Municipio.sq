@@ -1,0 +1,21 @@
+CREATE TABLE Municipio (
+    id       INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    nombre   TEXT NOT NULL,
+    estadoId INTEGER NOT NULL,
+    FOREIGN KEY (estadoId) REFERENCES Estado(id)
+);
+
+getAll:
+SELECT * FROM Municipio ORDER BY nombre ASC;
+
+getByEstado:
+SELECT * FROM Municipio WHERE estadoId = :estadoId ORDER BY nombre ASC;
+
+getById:
+SELECT * FROM Municipio WHERE id = :id;
+
+add:
+INSERT INTO Municipio (nombre, estadoId) VALUES (:nombre, :estadoId);
+
+clear:
+DELETE FROM Municipio;
