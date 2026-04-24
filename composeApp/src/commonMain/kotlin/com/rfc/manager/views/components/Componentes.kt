@@ -18,22 +18,40 @@ fun CampoTexto(
     valor: String,
     alCambiar: (String) -> Unit,
     modifier: Modifier = Modifier,
+    placeholder: String = "",
+    error: String? = null,
     lineaUnica: Boolean = true,
     maxLineas: Int = 1
 ) {
-    OutlinedTextField(
-        value = valor,
-        onValueChange = alCambiar,
-        label = { Text(etiqueta, fontSize = 13.sp) },
-        singleLine = lineaUnica,
-        maxLines = maxLineas,
-        shape = RoundedCornerShape(8.dp),
-        modifier = modifier.fillMaxWidth(),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = MaterialTheme.colorScheme.secondary,
-            focusedLabelColor  = MaterialTheme.colorScheme.secondary
+    Column(modifier = modifier.fillMaxWidth()) {
+        OutlinedTextField(
+            value = valor,
+            onValueChange = alCambiar,
+            label = { Text(etiqueta, fontSize = 13.sp) },
+            placeholder = if (placeholder.isNotBlank()) {
+                { Text(placeholder, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)) }
+            } else null,
+            isError = error != null,
+            singleLine = lineaUnica,
+            maxLines = maxLineas,
+            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor  = MaterialTheme.colorScheme.primary,
+                focusedLabelColor   = MaterialTheme.colorScheme.primary,
+                errorBorderColor    = MaterialTheme.colorScheme.error,
+                errorLabelColor     = MaterialTheme.colorScheme.error
+            )
         )
-    )
+        if (error != null) {
+            Text(
+                text = error,
+                color = MaterialTheme.colorScheme.error,
+                fontSize = 11.sp,
+                modifier = Modifier.padding(start = 8.dp, top = 2.dp)
+            )
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,34 +62,48 @@ fun <T> Selector(
     seleccionado: T?,
     alSeleccionar: (T) -> Unit,
     mostrar: (T) -> String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    error: String? = null
 ) {
     var expandido by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(
-        expanded = expandido,
-        onExpandedChange = { expandido = it },
-        modifier = modifier.fillMaxWidth()
-    ) {
-        OutlinedTextField(
-            value = seleccionado?.let { mostrar(it) } ?: "",
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(etiqueta, fontSize = 13.sp) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandido) },
-            shape = RoundedCornerShape(8.dp),
-            modifier = Modifier.fillMaxWidth().menuAnchor(),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.secondary,
-                focusedLabelColor  = MaterialTheme.colorScheme.secondary
-            )
-        )
-        ExposedDropdownMenu(expanded = expandido, onDismissRequest = { expandido = false }) {
-            opciones.forEach { opcion ->
-                DropdownMenuItem(
-                    text = { Text(mostrar(opcion), fontSize = 14.sp) },
-                    onClick = { alSeleccionar(opcion); expandido = false }
+    Column(modifier = modifier.fillMaxWidth()) {
+        ExposedDropdownMenuBox(
+            expanded = expandido,
+            onExpandedChange = { expandido = it },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            OutlinedTextField(
+                value = seleccionado?.let { mostrar(it) } ?: "",
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(etiqueta, fontSize = 13.sp) },
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandido) },
+                isError = error != null,
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.fillMaxWidth().menuAnchor(),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor  = MaterialTheme.colorScheme.primary,
+                    focusedLabelColor   = MaterialTheme.colorScheme.primary,
+                    errorBorderColor    = MaterialTheme.colorScheme.error,
+                    errorLabelColor     = MaterialTheme.colorScheme.error
                 )
+            )
+            ExposedDropdownMenu(expanded = expandido, onDismissRequest = { expandido = false }) {
+                opciones.forEach { opcion ->
+                    DropdownMenuItem(
+                        text = { Text(mostrar(opcion), fontSize = 14.sp) },
+                        onClick = { alSeleccionar(opcion); expandido = false }
+                    )
+                }
             }
+        }
+        if (error != null) {
+            Text(
+                text = error,
+                color = MaterialTheme.colorScheme.error,
+                fontSize = 11.sp,
+                modifier = Modifier.padding(start = 8.dp, top = 2.dp)
+            )
         }
     }
 }
@@ -89,7 +121,7 @@ fun SeccionEncabezado(titulo: String, modifier: Modifier = Modifier) {
                 .width(4.dp)
                 .height(20.dp)
                 .clip(RoundedCornerShape(2.dp))
-                .background(MaterialTheme.colorScheme.secondary)
+                .background(MaterialTheme.colorScheme.primary)
         )
         Spacer(Modifier.width(8.dp))
         Text(
@@ -99,7 +131,7 @@ fun SeccionEncabezado(titulo: String, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.primary
         )
     }
-    HorizontalDivider(color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f))
+    HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
 }
 
 @Composable

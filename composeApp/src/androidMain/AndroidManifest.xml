@@ -3,7 +3,7 @@
     <application
         android:name=".RFCApplication"
         android:allowBackup="true"
-        android:label="RFC Manager"
+        android:label="Manejo De Contribuyentes"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity

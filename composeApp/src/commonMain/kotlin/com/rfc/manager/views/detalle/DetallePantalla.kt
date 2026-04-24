@@ -17,10 +17,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.rfc.manager.app.Gold
-import com.rfc.manager.app.GoldLight
-import com.rfc.manager.app.NavyDark
-import com.rfc.manager.app.NavyMedium
+import com.rfc.manager.app.Cream
+import com.rfc.manager.app.GreenSoft
+import com.rfc.manager.app.GreenDark
+import com.rfc.manager.app.GreenMedium
 import com.rfc.manager.logic.model.Contribuyente
 import com.rfc.manager.logic.model.TipoPersona
 import com.rfc.manager.views.components.FilaDetalle
@@ -58,27 +58,27 @@ fun DetallePantalla(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Detalle del Registro", fontWeight = FontWeight.Bold, color = Gold) },
+                title = { Text("Detalle del Registro", fontWeight = FontWeight.Bold, color = Cream) },
                 navigationIcon = {
                     IconButton(onClick = irAtras) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Regresar", tint = Gold)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Regresar", tint = Cream)
                     }
                 },
                 actions = {
                     IconButton(onClick = irAEditar) {
-                        Icon(Icons.Default.Edit, contentDescription = "Editar", tint = Gold)
+                        Icon(Icons.Default.Edit, contentDescription = "Editar", tint = Cream)
                     }
                     IconButton(onClick = vm::mostrarConfirmacion) {
-                        Icon(Icons.Default.Delete, contentDescription = "Eliminar", tint = GoldLight)
+                        Icon(Icons.Default.Delete, contentDescription = "Eliminar", tint = GreenSoft)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = NavyDark)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = GreenDark)
             )
         }
     ) { padding ->
         when {
             s.cargando -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Gold)
+                CircularProgressIndicator(color = Cream)
             }
             s.registro == null -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 Text("Registro no encontrado")
@@ -100,7 +100,7 @@ private fun DetalleContenido(registro: Contribuyente, modifier: Modifier = Modif
         Card(
             modifier   = Modifier.fillMaxWidth(),
             shape      = RoundedCornerShape(12.dp),
-            colors     = CardDefaults.cardColors(containerColor = NavyMedium),
+            colors     = CardDefaults.cardColors(containerColor = GreenMedium),
             elevation  = CardDefaults.cardElevation(6.dp)
         ) {
             Row(
@@ -112,7 +112,7 @@ private fun DetalleContenido(registro: Contribuyente, modifier: Modifier = Modif
                     modifier = Modifier
                         .size(56.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Gold),
+                        .background(GreenMedium),
                     contentAlignment = Alignment.Center
                 ) {
                     val iniciales = registro.etiqueta
@@ -121,27 +121,27 @@ private fun DetalleContenido(registro: Contribuyente, modifier: Modifier = Modif
                         .mapNotNull { it.firstOrNull()?.uppercase() }
                         .joinToString("")
                         .ifBlank { "?" }
-                    Text(iniciales, color = NavyDark, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+                    Text(iniciales, color = GreenDark, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = registro.etiqueta.ifBlank { "Sin nombre" },
-                        color = Gold, fontWeight = FontWeight.Bold, fontSize = 18.sp
+                        color = Cream, fontWeight = FontWeight.Bold, fontSize = 18.sp
                     )
                     if (registro.rfc.isNotBlank()) {
-                        Text("RFC: ${registro.rfc}", color = Gold.copy(alpha = 0.8f), fontSize = 13.sp)
+                        Text("RFC: ${registro.rfc}", color = Cream.copy(alpha = 0.8f), fontSize = 13.sp)
                     }
                     Spacer(Modifier.height(4.dp))
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Gold.copy(alpha = 0.2f))
+                            .background(GreenSoft)
                             .padding(horizontal = 8.dp, vertical = 3.dp)
                     ) {
                         Text(
                             registro.tipoLabel,
-                            color = GoldLight, fontSize = 11.sp, fontWeight = FontWeight.SemiBold
+                            color = GreenSoft, fontSize = 11.sp, fontWeight = FontWeight.SemiBold
                         )
                     }
                 }

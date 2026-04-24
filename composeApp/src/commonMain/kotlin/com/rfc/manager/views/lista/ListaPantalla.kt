@@ -21,9 +21,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.rfc.manager.app.Gold
-import com.rfc.manager.app.NavyDark
-import com.rfc.manager.app.NavyMedium
+import com.rfc.manager.app.Cream
+import com.rfc.manager.app.GreenDark
+import com.rfc.manager.app.GreenMedium
+import com.rfc.manager.app.GreenSoft
 import com.rfc.manager.logic.model.Contribuyente
 import com.rfc.manager.logic.model.TipoPersona
 import org.koin.compose.viewmodel.koinViewModel
@@ -62,18 +63,18 @@ fun ListaPantalla(
             TopAppBar(
                 title = {
                     Column {
-                        Text("RFC Manager", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = Gold)
-                        Text("Gestión de Contribuyentes", fontSize = 12.sp, color = Gold.copy(alpha = 0.7f))
+                        Text("Gestion De Contribuyentes", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = Cream)
+                        Text("Gestión de Contribuyentes", fontSize = 12.sp, color = Cream.copy(alpha = 0.7f))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = NavyDark)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = GreenDark)
             )
         },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = irAFormulario,
-                containerColor = Gold,
-                contentColor = NavyDark,
+                containerColor = GreenMedium,
+                contentColor = GreenDark,
                 shape = CircleShape
             ) {
                 Icon(Icons.Default.Add, contentDescription = "Nuevo registro")
@@ -102,8 +103,8 @@ fun ListaPantalla(
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth(),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Gold,
-                    focusedLabelColor  = Gold
+                    focusedBorderColor = GreenMedium,
+                    focusedLabelColor  = GreenMedium
                 )
             )
 
@@ -120,7 +121,7 @@ fun ListaPantalla(
 
             when {
                 estado.cargando -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = Gold)
+                    CircularProgressIndicator(color = Cream)
                 }
                 estado.registros.isEmpty() -> PantallaVacia()
                 else -> TablaContribuyentes(
@@ -161,22 +162,22 @@ private fun TablaContribuyentes(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(NavyMedium)
+                    .background(GreenMedium)
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("#",       color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.width(32.dp))
-                Text("Nombre / Razón Social", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.weight(1f))
-                Text("RFC",     color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.width(110.dp))
-                Text("Tipo",    color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.width(80.dp))
+                Text("#",       color = Cream, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.width(32.dp))
+                Text("Nombre / Razón Social", color = Cream, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                Text("RFC",     color = Cream, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.width(110.dp))
+                Text("Tipo",    color = Cream, fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.width(80.dp))
                 Spacer(Modifier.width(36.dp))
             }
 
-            HorizontalDivider(color = Gold.copy(alpha = 0.3f))
+            HorizontalDivider(color = Cream.copy(alpha = 0.3f))
 
             LazyColumn {
                 itemsIndexed(registros, key = { _, r -> r.id }) { index, reg ->
-                    val bg = if (index % 2 == 0) Color.White else NavyDark.copy(alpha = 0.03f)
+                    val bg = if (index % 2 == 0) Color.White else GreenDark.copy(alpha = 0.03f)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -211,8 +212,8 @@ private fun TablaContribuyentes(
                                 .clip(RoundedCornerShape(4.dp))
                                 .background(
                                     if (reg.tipo == TipoPersona.FISICA)
-                                        NavyMedium.copy(alpha = 0.12f)
-                                    else Gold.copy(alpha = 0.18f)
+                                        GreenMedium.copy(alpha = 0.12f)
+                                    else com.rfc.manager.app.GreenSoft
                                 )
                                 .padding(horizontal = 4.dp, vertical = 2.dp),
                             contentAlignment = Alignment.Center
@@ -220,7 +221,7 @@ private fun TablaContribuyentes(
                             Text(
                                 text = if (reg.tipo == TipoPersona.FISICA) "Física" else "Moral",
                                 fontSize = 11.sp,
-                                color = if (reg.tipo == TipoPersona.FISICA) NavyMedium else NavyDark,
+                                color = if (reg.tipo == TipoPersona.FISICA) GreenMedium else GreenDark,
                                 fontWeight = FontWeight.SemiBold
                             )
                         }

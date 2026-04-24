@@ -8,8 +8,12 @@ actual class DbDriverFactory {
     actual fun build(): SqlDriver {
         val dir = File(System.getProperty("user.home"), ".rfc_manager")
         dir.mkdirs()
-        val driver = JdbcSqliteDriver("jdbc:sqlite:${File(dir, "rfc_manager.db").absolutePath}")
-        RFCDatabase.Schema.create(driver)
+        val dbFile = File(dir, "rfc_manager.db")
+        val isNew  = !dbFile.exists()
+        val driver = JdbcSqliteDriver("jdbc:sqlite:${dbFile.absolutePath}")
+        if (isNew) {
+            RFCDatabase.Schema.create(driver)
+        }
         return driver
     }
 }

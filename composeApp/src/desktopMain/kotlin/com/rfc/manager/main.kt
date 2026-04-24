@@ -19,7 +19,7 @@ fun main() {
     application {
         Window(
             onCloseRequest = ::exitApplication,
-            title = "RFC Manager — Gestión de Contribuyentes",
+            title = "Manejo de Contribuyentes",
             state = rememberWindowState(width = 1100.dp, height = 750.dp)
         ) {
             App()
